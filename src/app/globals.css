@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  /* STATIC palette (non-inline so var(--color-*) is emitted for Recharts). */
+  --color-paper: #F3EEE6;
+  --color-card: #FAF6EF;
+  --color-hairline: #E6DFD3;
+  --color-panel: #21201C;
+  --color-panel-2: #2C2A24;
+  --color-paper-on-panel: #F3EEE6;
+  --color-ink: #21201C;
+  --color-muted: #6F695E;
+  --color-accent: #B0744F;
+  --color-accent-soft: #D9CBB8;
+  --color-sumi: #21201C;
+  --color-positive: #4E7A52;
+  --color-warning: #9A6A1E;
+  --color-critical: #A23A2E;
+
+  --radius-card: 12px;
+  --tracking-display: -0.02em;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
