@@ -9,6 +9,10 @@ const eslintConfig = [
       '.next/**',
       'test-results/**',
       'playwright-report/**',
+      // Teaching artifacts: the real Workflow scripts that built this app. They run in
+      // the Claude Code Workflow runtime (agent(), parallel(), phase() are injected
+      // globals), not under our app's lint rules.
+      'docs/build-process/**',
     ],
   },
   ...coreWebVitals,
