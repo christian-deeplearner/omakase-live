@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "test:e2e:twice": "playwright test && playwright test",
+    "test:live": "playwright test --config=playwright.live.config.ts e2e/live/live-smoke.spec.ts",
     "verify": "pnpm build && pnpm lint && pnpm typecheck && pnpm test:e2e:twice"
   },
   "dependencies": {

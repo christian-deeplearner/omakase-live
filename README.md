@@ -2,6 +2,8 @@
 
 **Leave it to us.** — お任せ
 
+**[Live demo →](https://omakase-live.vercel.app)**  ·  the storefront and the operator console, live on Vercel (fake data; see [deployment notes](docs/DEPLOYMENT.md)).
+
 A fictional high-end Japanese luxury label, built as **one Next.js app with two surfaces** — a customer **storefront** and an operator **command center** — over **one deterministic fake-data seam**. No real data, no real backend, nothing for sale.
 
 It exists to be read. This repository is a **teaching artifact**: a complete, production-shaped app that an **AI-native team built end to end** inside [Claude Code](https://claude.com/claude-code) — and a written record of exactly how. The brief, the agents, the orchestration workflows, the gates, and the two real bugs that got fixed along the way are all in here.

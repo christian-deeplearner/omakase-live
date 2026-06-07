@@ -24,6 +24,28 @@ Each entry names four things:
 
 ## Entries
 
+## 2026-06-07 — In-memory state is not durable on serverless
+
+- What broke: on Vercel the new-order loop is intermittent — a freshly placed order
+  sometimes does not read back on its confirmation (`/order/[ref]`) and sometimes does
+  not appear on the operator ledger (`/command/orders`).
+- Root cause: the seam's store is pinned to `globalThis.__omakaseStore`
+  (`src/lib/data-layer/fake/store.ts`), which is per-instance and ephemeral under
+  Vercel's stateless Fluid Compute. The write lands on whichever instance handled the
+  checkout; a later read is a separate request that may hit a different instance whose
+  store never saw it. Warm-instance reuse hides the problem in quick manual clicks, which
+  is why it looks fine until traffic fans out.
+- Fix: for this public demo, document the limitation and ship as-is. Browsing and the
+  seeded console (orders `OMK-10001..10050`, KPIs, charts) are deterministic from the
+  fixed seed and reliable on every instance; the new-order loop is best-effort. The
+  durable fix — a KV `DataLayer` behind the seam, a one-line swap in
+  `src/lib/data-layer/index.ts` — is designed and deferred by choice (ADR-0004).
+- Prevention rule: any state that must survive across requests in production must not
+  live on `globalThis` or module scope — route it through a durable `DataLayer`. And
+  never treat a single warm-instance click-through on Vercel as proof: gate on a 2x live
+  smoke of only the reliable surface, and run the new-order loop as informational, not
+  blocking.
+
 ## 2026-06-07 — A stale dev server gave false e2e reds
 
 - What broke: the first full `pnpm test:e2e` run failed all four specs — the home page
